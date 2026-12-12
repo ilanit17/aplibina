@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>סטודיו לשיעורי שפה — app-v32-levels (בדיקה)</title>
+  <title>סטודיו לשיעורי שפה — app-v33-levels-agency (בדיקה)</title>
   <style>
     html,body{margin:0;height:100%;background:#eef4f8}
     iframe{width:100%;height:100%;border:none;display:block;background:#fff}
@@ -17,27 +17,52 @@
     function hasText(v){return clean(v).length>0;}
     function joinBlocks(p){return p.filter(Boolean).join('\n\n');}
 
+    var AGENCY_GOAL='טיפוח תלמידים ותלמידות בעלי תחושת מסוגלות ויכולת לפעול, לבחור ולהשפיע — בעצמם ועם אחרים.';
+    var AGENCY_SHARED='היכולות פועלות יחד במהלך הלמידה. הביטויים יכולים להופיע באופן אישי או משותף. בפעלנות שיתופית יש מקום לקול, לבחירה ולתרומה של כל שותף, וליכולת להשפיע ולהיות מושפע.';
     const AGENCY=[
-      {id:'challenge',name:'אתגר ויציאה מאזור הנוחות',icon:'\u{1F525}',desc:'משימה הדורשת מאמץ שאינו שגרתי',prompt:'אתגר ויציאה מאזור הנוחות \u2014 שלב רכיב שמחייב את התלמידים להתמודד עם משימה מאתגרת שחורגת מהשגרה. האתגר יכול להיות קוגניטיבי, בינאישי או רגשי.',min:15},
-      {id:'responsibility',name:'אחריות',icon:'\u{1F3AF}',desc:'בעלות ממשית על תוצר או תהליך',prompt:'אחריות \u2014 הקצה לתלמידים אחריות ממשית: תכנון, הובלה, הכנת חומרים או קבלת החלטות. האחריות צריכה להיות אותנטית.',min:10},
-      {id:'complexity',name:'תכנים מערערים',icon:'\u{1F9E9}',desc:'מפגש עם דילמות ונקודות מבט שונות',prompt:'תכנים מערערים \u2014 שלב סוגיה שאינה ניתנת לפתרון חד-משמעי, הדורשת בחינה מכמה נקודות מבט וגיבוש עמדה אישית.',min:10},
-      {id:'reflection',name:'מסגרת לרפלקציה',icon:'\u{1FA9E}',desc:'עיבוד החוויה \u2014 עבר ועתיד',prompt:'מסגרת לרפלקציה \u2014 שלב רגע רפלקציה מובנה: מה הייתה ההחלטה הכי קשה? מה למדתי? מה אעשה אחרת?',min:5},
-      {id:'group',name:'קבוצה',icon:'\u{1F465}',desc:'תלות הדדית וכוח הקולקטיב',prompt:'קבוצה \u2014 עצב משימה שדורשת תלות הדדית אמיתית. כל תלמיד מחזיק חלק חיוני.',min:15},
-      {id:'skills',name:'מיומנויות וכלים תומכי Agency',icon:'\u{1F9F0}',desc:'הצבת מטרות, תכנון והפקת לקחים',prompt:'מיומנויות וכלים תומכי Agency \u2014 למד במפורש כלי של הכוונה עצמית: הצבת מטרה, פירוק לתוכנית, ניהול זמן.',min:10},
-      {id:'choice',name:'סביבת בחירה, ביטוי והשפעה',icon:'\u{1F30D}',desc:'בחירה בנושא, בדרך או בתוצר',prompt:'סביבת בחירה \u2014 אפשר לתלמידים לבחור בין נושאים, דרכי למידה, או סוגי תוצר. צור במה להצגת תוצרים.',min:5}
+      {id:'goal',name:'גיבוש מטרה והכוונה עצמית',icon:'🎯',desc:'זיהוי כיוון בעל משמעות והכוונת הלמידה והפעולה לקראתו.',min:5,
+       lesson:'התלמידים מנסחים מטרה קצרה (אישית או קבוצתית) בתחילת המשימה, מגדירים "איך אדע שהתקדמתי", וחוזרים אליה באמצע ובסוף.',
+       ex:[['need','זיהוי צורך או עניין','התלמיד מזהה במה ירצה להתקדם ומסביר מדוע הדבר חשוב לו.'],
+           ['set','ניסוח מטרה אישית או משותפת','מנסחים מה רוצים להבין, לעשות או לשנות; במטרה משותפת מבררים מה חשוב לשותפים ומגבשים כיוון מוסכם.'],
+           ['signs','סימני התקדמות','מגדיר מה יוכל לראות או לעשות שיעיד על התקדמות.'],
+           ['steer','הכוונה למטרה','קושר את בחירותיו ואת פעולותיו למטרה שנבחרה.']]},
+      {id:'choice',name:'שיקול דעת, בחירה ותכנון',icon:'🧭',desc:'בחינה של אפשרויות והשלכות ותכנון דרך פעולה מנומקת.',min:10,
+       lesson:'נקודת בחירה אמיתית (בין משימות, דרכי עבודה או תוצרים) שהתלמידים מנמקים, ותכנון קצר של צעדים, זמן ועזרים.',
+       ex:[['alts','בירור חלופות','מעלה אפשרויות, בודק הנחות ומשווה על בסיס מידע מהימן.'],
+           ['reasoned','בחירה מנומקת','מסביר החלטה תוך התחשבות בראיות, בהשלכות ובסיכונים.'],
+           ['plan','תכנון צעדים ומשאבים','קובע סדר פעולות, זמן, אמצעים ותמיכה נדרשת.'],
+           ['joint','קבלת החלטה משותפת','בוחנים חלופות, מקשיבים להצעות ולהסתייגויות ומגבשים החלטה שלכל שותף יש אפשרות להשפיע עליה.']]},
+      {id:'action',name:'פעולה עצמאית, התמדה וגמישות',icon:'💪',desc:'יציאה לפעולה, התמודדות עם קושי והתאמת הדרך בעת הצורך.',min:15,
+       lesson:'משימה עם קושי מתוכנן, כלים זמינים להתמודדות (רשימת צעדים, דרך להירגע, כרטיס "מה עוד אפשר לנסות") ונוהל ברור לבקשת עזרה.',
+       ex:[['coord','אחריות ותיאום בפעולה','כל שותף מקדם את חלקו, מבקש ומציע עזרה ומתאם עם האחרים שינוי בדרך כשמתעורר קושי.'],
+           ['persist','התמדה מול קושי','מזהה תסכול, נעזר בדרך להרגעה ומנסה שוב.'],
+           ['flex','גמישות בדרך','מנסה חלופה ומתאים פעולה למידע חדש או לאי־ודאות.'],
+           ['help','בקשת עזרה ממוקדת','מזהה מה חסר ופונה לאדם מתאים בבקשה ברורה.']]},
+      {id:'reflect',name:'התבוננות ושיפור',icon:'🪞',desc:'בחינת התהליך והתוצאות ולמידה מהם לצורך שיפור ההמשך.',min:5,
+       lesson:'עצירה לבדיקה מול המטרה, משוב (של עמיתים או של המורה) ותיקון אחד בעקבותיו, ושאלת המשך: "איפה עוד אשתמש בזה?"',
+       ex:[['progress','בחינת ההתקדמות','משווה את התהליך והתוצר למטרה ולנקודת המוצא.'],
+           ['learn','למידה אישית ומשותפת מהעשייה','בוחנים מה סייע ומה עיכב, גם באופן העבודה יחד, ומחליטים מה לשנות בהתנסות הבאה.'],
+           ['feedback','שיפור בעקבות משוב','מבצע שינוי ומסביר מה שינה ומדוע.'],
+           ['transfer','יישום בהמשך','משתמש במה שלמד בהתנסות נוספת.']]},
+      {id:'voice',name:'קול, יוזמה והשפעה',icon:'📣',desc:'הבעת עמדה ויוזמה המשפיעות על הלמידה ועל הסביבה.',min:10,
+       lesson:'במה להבעת עמדה מנומקת ולהקשבה, והזדמנות להציע פעולה ממשית שמשפיעה על הכיתה או על הסביבה — ובדיקה מה השתנה בעקבותיה.',
+       ex:[['express','הבעת קול','מציג עמדה מנומקת, שאלה או רעיון ומקשיב בכבוד לאחרים.'],
+           ['initiative','יוזמה בעקבות צורך','מציע פעולה מעשית או דרך מקורית לקידום שינוי.'],
+           ['jointinf','יוזמה והשפעה משותפת','מציעים רעיונות, בונים על הצעות של אחרים ומובילים יחד שינוי, תוך מתן מקום לקולות שונים.'],
+           ['impact','בחינת התרומה','בודק מה השתנה ולמי הפעולה הועילה, ובוחן את השלכותיה.']]}
     ];
 
     function getRecommended(m){
-      if(m<=30)return['reflection','choice'];
-      if(m<=45)return['challenge','responsibility','reflection','choice'];
-      if(m<=90)return['challenge','responsibility','complexity','reflection','skills','choice'];
+      if(m<=30)return['goal','reflect'];
+      if(m<=45)return['goal','choice','reflect'];
+      if(m<=90)return['goal','choice','action','reflect'];
       return AGENCY.map(function(p){return p.id;});
     }
     function durationLabel(m){
-      if(m<=30)return 'שיעור קצר \u2014 מומלץ 2-3 עקרונות';
-      if(m<=45)return 'שיעור סטנדרטי \u2014 מומלץ 3-4 עקרונות';
-      if(m<=90)return 'שיעור כפול \u2014 מומלץ 5-6 עקרונות';
-      return 'מהלך מורחב \u2014 ניתן לשלב את כל 7 העקרונות';
+      if(m<=30)return 'שיעור קצר — מומלץ 2 יכולות';
+      if(m<=45)return 'שיעור סטנדרטי — מומלץ 2-3 יכולות';
+      if(m<=90)return 'שיעור כפול — מומלץ 3-4 יכולות';
+      return 'מהלך מורחב — אפשר לשלב את כל 5 היכולות';
     }
 
     function injectOpeningFields(){
@@ -57,10 +82,37 @@
       agSec.className='section';
       var cards='';
       for(var i=0;i<AGENCY.length;i++){
-        var p=AGENCY[i];
-        cards+='<label class="ag-card" data-pid="'+p.id+'" data-min="'+p.min+'"><input type="checkbox" class="ag-cb" id="ag_'+p.id+'" value="'+p.id+'" /><span class="ag-icon">'+p.icon+'</span><div><div class="ag-name">'+p.name+'</div><div class="ag-desc">'+p.desc+'</div><div class="ag-time">\u23F1 \u05DE\u05D9\u05E0\u05D9\u05DE\u05D5\u05DD '+p.min+' \u05D3\u05E7\u05F3</div></div></label>';
+        var p=AGENCY[i],exs='';
+        for(var j=0;j<p.ex.length;j++){var e=p.ex[j];exs+='<label class="ag-ex"><input type="checkbox" class="ag-excb" data-cap="'+p.id+'" value="'+e[0]+'" checked /><span><b>'+e[1]+':</b> '+e[2]+'</span></label>';}
+        cards+='<div class="ag-card" data-pid="'+p.id+'" data-min="'+p.min+'">'+
+          '<label class="ag-head"><input type="checkbox" class="ag-cb" id="ag_'+p.id+'" value="'+p.id+'" /><span class="ag-icon">'+p.icon+'</span><div><div class="ag-name">'+p.name+'</div><div class="ag-desc">'+p.desc+'</div><div class="ag-time">⏱ מינימום '+p.min+' דק׳</div></div></label>'+
+          '<div class="ag-exs"><div class="ag-exttl">ביטויים לשילוב (אפשר לבחור ולהתאים):</div>'+exs+
+          '<input class="input ag-other" data-cap="'+p.id+'" placeholder="אחר: ביטוי נוסף (רשות)" />'+
+          '<div class="ag-lesson">💡 <b>איך זה נראה בשיעור:</b> '+p.lesson+'</div></div></div>';
       }
-      agSec.innerHTML='<style>.ag-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}.ag-ttl{font-weight:700;font-size:15px;color:#1a1a1a;display:flex;align-items:center;gap:6px}.ag-badge{background:#ea580c;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px}.ag-dur{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.ag-dur label{font-size:13px;font-weight:600;color:#555;white-space:nowrap}.ag-dur-in{width:80px;padding:6px 10px;border:1.5px solid #d1d5db;border-radius:8px;font-size:14px;text-align:center;font-family:inherit}.ag-dur-in:focus{outline:none;border-color:#ea580c;box-shadow:0 0 0 3px rgba(234,88,12,.12)}.ag-hint{font-size:11px;color:#ea580c;font-weight:600}.ag-auto{background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa;border-radius:8px;padding:4px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}.ag-auto:hover{background:#ea580c;color:white;border-color:#ea580c}.ag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}.ag-card{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;cursor:pointer;background:white}.ag-card:hover{border-color:#fed7aa;background:#fffbf5}.ag-card.on{border-color:#ea580c;background:#fff7ed;box-shadow:0 0 0 3px rgba(234,88,12,.08)}.ag-card.dim{opacity:.45}.ag-cb{margin-top:2px;width:16px;height:16px;accent-color:#ea580c;flex-shrink:0;cursor:pointer}.ag-icon{font-size:18px;flex-shrink:0;margin-top:1px}.ag-name{font-size:13px;font-weight:700;color:#1a1a1a}.ag-desc{font-size:11px;color:#78716c;margin-top:1px}.ag-time{font-size:10px;color:#a8a29e;margin-top:2px}.ag-note{font-size:11px;color:#78716c;margin-top:8px;padding:8px 12px;background:#f8fafc;border-radius:8px;border-right:3px solid #ea580c}</style><div class="ag-hdr"><div class="ag-ttl">\u{1F9ED} \u05E9\u05D9\u05DC\u05D5\u05D1 \u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05E4\u05E2\u05DC\u05E0\u05D5\u05EA (Agency) <span class="ag-badge">\u05D7\u05D3\u05E9</span></div></div><div class="ag-dur"><label>\u05DE\u05E9\u05DA \u05D4\u05E9\u05D9\u05E2\u05D5\u05E8 (\u05D3\u05E7\u05D5\u05EA):</label><input type="number" id="agDuration" class="ag-dur-in" value="45" min="10" max="300" step="5" /><span id="agHint" class="ag-hint"></span><button type="button" id="agAuto" class="ag-auto">\u05D1\u05D7\u05D9\u05E8\u05D4 \u05D0\u05D5\u05D8\u05D5\u05DE\u05D8\u05D9\u05EA \u05DC\u05E4\u05D9 \u05D6\u05DE\u05DF</button></div><div class="ag-grid" id="agGrid">'+cards+'</div><div class="ag-note">\u{1F4A1} <strong>\u05D8\u05D9\u05E4:</strong> \u05D1\u05E9\u05D9\u05E2\u05D5\u05E8 \u05E7\u05E6\u05E8, \u05D4\u05EA\u05DE\u05E7\u05D3\u05D5 \u05D1-2-3 \u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA. \u05D4\u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05D9\u05E9\u05D5\u05DC\u05D1\u05D5 \u05D1\u05E4\u05E8\u05D5\u05DE\u05E4\u05D8\u05D9\u05DD.</div>';
+      agSec.innerHTML='<style>'+
+        '.ag-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}.ag-ttl{font-weight:700;font-size:15px;color:#1a1a1a;display:flex;align-items:center;gap:6px}.ag-badge{background:#ea580c;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px}'+
+        '.ag-goal{font-size:12.5px;color:#7c2d12;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:6px 10px;margin-bottom:10px}'+
+        '.ag-dur{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.ag-dur label{font-size:13px;font-weight:600;color:#555;white-space:nowrap}.ag-dur-in{width:80px;padding:6px 10px;border:1.5px solid #d1d5db;border-radius:8px;font-size:14px;text-align:center;font-family:inherit}.ag-dur-in:focus{outline:none;border-color:#ea580c;box-shadow:0 0 0 3px rgba(234,88,12,.12)}.ag-hint{font-size:11px;color:#ea580c;font-weight:600}'+
+        '.ag-auto{background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa;border-radius:8px;padding:4px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}.ag-auto:hover{background:#ea580c;color:white;border-color:#ea580c}'+
+        '.ag-mode{padding:5px 8px;border:1.5px solid #d1d5db;border-radius:8px;font-size:13px;font-family:inherit}'+
+        '.ag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;align-items:start}'+
+        '.ag-card{border:1.5px solid #e5e7eb;border-radius:10px;background:white}.ag-card:hover{border-color:#fed7aa}.ag-card.on{border-color:#ea580c;background:#fff7ed;box-shadow:0 0 0 3px rgba(234,88,12,.08)}.ag-card.dim{opacity:.45}'+
+        '.ag-head{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;cursor:pointer}'+
+        '.ag-cb{margin-top:2px;width:16px;height:16px;accent-color:#ea580c;flex-shrink:0;cursor:pointer}.ag-icon{font-size:18px;flex-shrink:0;margin-top:1px}.ag-name{font-size:13px;font-weight:700;color:#1a1a1a}.ag-desc{font-size:11px;color:#78716c;margin-top:1px}.ag-time{font-size:10px;color:#a8a29e;margin-top:2px}'+
+        '.ag-exs{display:none;padding:0 12px 10px;border-top:1px dashed #fed7aa}.ag-card.on .ag-exs{display:block}'+
+        '.ag-exttl{font-size:11px;font-weight:700;color:#9a3412;margin:8px 0 4px}'+
+        '.ag-ex{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:#44403c;margin:3px 0;cursor:pointer}.ag-ex input{margin-top:3px;accent-color:#ea580c;flex-shrink:0}'+
+        '.ag-other{margin-top:6px;font-size:12px!important;padding:6px 8px!important}'+
+        '.ag-lesson{font-size:11px;color:#57534e;background:#fffbeb;border-radius:6px;padding:6px 8px;margin-top:6px;line-height:1.5}'+
+        '.ag-note{font-size:11px;color:#78716c;margin-top:8px;padding:8px 12px;background:#f8fafc;border-radius:8px;border-right:3px solid #ea580c}'+
+        '</style>'+
+        '<div class="ag-hdr"><div class="ag-ttl">🧭 יכולות הליבה של הפעלנות <span class="ag-badge">יסודי עכשווי</span></div></div>'+
+        '<div class="ag-goal"><b>מטרת העל:</b> '+AGENCY_GOAL+'</div>'+
+        '<div class="ag-dur"><label>משך השיעור (דקות):</label><input type="number" id="agDuration" class="ag-dur-in" value="45" min="10" max="300" step="5" /><span id="agHint" class="ag-hint"></span><button type="button" id="agAuto" class="ag-auto">בחירה אוטומטית לפי זמן</button>'+
+        '<label for="agMode">אופן הפעלנות:</label><select id="agMode" class="ag-mode"><option value="both" selected>אישית ושיתופית</option><option value="personal">אישית</option><option value="shared">שיתופית</option></select></div>'+
+        '<div class="ag-grid" id="agGrid">'+cards+'</div>'+
+        '<div class="ag-note">💡 <strong>טיפ:</strong> '+AGENCY_SHARED+' בשיעור קצר עדיף לבחור 2-3 יכולות, ו-1-2 ביטויים מכל אחת.</div>';
       wr.insertAdjacentElement('afterend',agSec);
       injectLevelsField(d,w,agSec);
 
@@ -68,11 +120,15 @@
       ctrls.forEach(function(el){if(!el)return;el.addEventListener(el.tagName==='INPUT'?'input':'change',function(){if(typeof w.renderAll==='function')w.renderAll();});});
 
       var durIn=d.getElementById('agDuration'),hint=d.getElementById('agHint'),autoBtn=d.getElementById('agAuto');
+      function rer(){if(typeof w.renderAll==='function')w.renderAll();}
       function updHint(){var m=parseInt(durIn.value)||0;hint.textContent=m>0?durationLabel(m):'';d.querySelectorAll('.ag-card').forEach(function(c){var mn=parseInt(c.dataset.min)||0;var cb=c.querySelector('.ag-cb');c.classList.toggle('dim',m>0&&m<mn&&!cb.checked);});}
-      function updStyles(){d.querySelectorAll('.ag-card').forEach(function(c){c.classList.toggle('on',c.querySelector('.ag-cb').checked);});if(typeof w.renderAll==='function')w.renderAll();}
-      durIn.addEventListener('input',function(){updHint();if(typeof w.renderAll==='function')w.renderAll();});
+      function updStyles(){d.querySelectorAll('.ag-card').forEach(function(c){c.classList.toggle('on',c.querySelector('.ag-cb').checked);});rer();}
+      durIn.addEventListener('input',function(){updHint();rer();});
       autoBtn.addEventListener('click',function(){var rec=getRecommended(parseInt(durIn.value)||45);d.querySelectorAll('.ag-cb').forEach(function(cb){cb.checked=rec.includes(cb.value);});updStyles();updHint();});
       d.querySelectorAll('.ag-cb').forEach(function(cb){cb.addEventListener('change',updStyles);});
+      d.querySelectorAll('.ag-excb').forEach(function(cb){cb.addEventListener('change',rer);});
+      d.querySelectorAll('.ag-other').forEach(function(el){el.addEventListener('input',rer);});
+      d.getElementById('agMode').addEventListener('change',rer);
       updHint();
       autoBtn.click();
     }
@@ -173,16 +229,36 @@
     }
 
     function getOpeningData(d){return{style:d.getElementById('openingStyle')?.value||'question',priority:d.getElementById('openingPriority')?.value||'preferred',idea:clean(d.getElementById('openingIdea')?.value||'')};}
-    function getAgencyData(d){var dur=parseInt(d.getElementById('agDuration')?.value)||0;var sel=[];d.querySelectorAll('.ag-cb:checked').forEach(function(cb){var p=AGENCY.find(function(x){return x.id===cb.value;});if(p)sel.push(p);});return{duration:dur,selected:sel};}
+    function getAgencyData(d){
+      var dur=parseInt(d.getElementById('agDuration')?.value)||0,sel=[];
+      d.querySelectorAll('.ag-cb:checked').forEach(function(cb){
+        var p=AGENCY.find(function(x){return x.id===cb.value;});if(!p)return;
+        var chosen=[];d.querySelectorAll('.ag-excb[data-cap="'+p.id+'"]:checked').forEach(function(e){var ex=p.ex.find(function(x){return x[0]===e.value;});if(ex)chosen.push(ex);});
+        var oth=d.querySelector('.ag-other[data-cap="'+p.id+'"]');
+        sel.push(Object.assign({},p,{chosen:chosen,other:clean(oth?oth.value:'')}));
+      });
+      return{duration:dur,mode:d.getElementById('agMode')?.value||'both',selected:sel};
+    }
     function openingStyleLabel(v){return{question:'\u05E9\u05D0\u05DC\u05D4 \u05DE\u05E2\u05D5\u05E8\u05E8\u05EA \u05D7\u05E9\u05D9\u05D1\u05D4',prior_knowledge:'\u05D7\u05D9\u05D1\u05D5\u05E8 \u05DC\u05D9\u05D3\u05E2 \u05E7\u05D5\u05D3\u05DD',riddle:'\u05D7\u05D9\u05D3\u05D4 / \u05D0\u05EA\u05D2\u05E8',visual:'\u05EA\u05DE\u05D5\u05E0\u05D4 / \u05D2\u05D9\u05E8\u05D5\u05D9 \u05D7\u05D6\u05D5\u05EA\u05D9',story:'\u05E1\u05D9\u05E4\u05D5\u05E8\u05D5\u05DF \u05E7\u05E6\u05E8',game:'\u05DE\u05E9\u05D7\u05E7 \u05E4\u05EA\u05D9\u05D7\u05D4',flexible:'\u05E4\u05EA\u05D9\u05D7\u05D4 \u05D7\u05D5\u05E4\u05E9\u05D9\u05EA'}[v]||'\u05E4\u05EA\u05D9\u05D7\u05D4';}
     function openingPriorityLabel(v){return{required:'\u05D7\u05D5\u05D1\u05D4 \u05DC\u05DB\u05DC\u05D5\u05DC',preferred:'\u05E8\u05E6\u05D5\u05D9 \u05DC\u05DB\u05DC\u05D5\u05DC',not_required:'\u05DC\u05D0 \u05E0\u05D3\u05E8\u05E9'}[v]||'\u05E8\u05E6\u05D5\u05D9';}
 
-    function agencyBlock(ag,product){
+    function agencyBlock(ag,product,lv){
       if(!ag.selected.length)return'';
-      var list=ag.selected.map(function(p,i){return(i+1)+'. '+p.icon+' '+p.prompt;}).join('\n');
-      var tn=ag.duration>0?'\u05DE\u05E9\u05DA \u05D4\u05E9\u05D9\u05E2\u05D5\u05E8 '+ag.duration+' \u05D3\u05E7\u05D5\u05EA. \u05D4\u05EA\u05D0\u05DD \u05D0\u05EA \u05D4\u05D9\u05E7\u05E3 \u05E9\u05D9\u05DC\u05D5\u05D1 \u05D4\u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05DC\u05D6\u05DE\u05DF.':'';
-      var pn=product==='\u05DE\u05E2\u05E8\u05DA \u05E9\u05D9\u05E2\u05D5\u05E8 \u05DC\u05DE\u05D5\u05E8\u05D4'?'\u05E9\u05DC\u05D1 \u05D0\u05EA \u05D4\u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05D1\u05EA\u05D5\u05DA \u05DE\u05D4\u05DC\u05DA \u05D4\u05E9\u05D9\u05E2\u05D5\u05E8 \u2014 \u05E6\u05D9\u05D9\u05DF \u05D1\u05DB\u05DC \u05E9\u05DC\u05D1 \u05D0\u05D9\u05D6\u05D4 \u05E2\u05E7\u05E8\u05D5\u05DF \u05DE\u05EA\u05DE\u05DE\u05E9.':'\u05E9\u05DC\u05D1 \u05D0\u05EA \u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05D4\u05E4\u05E2\u05DC\u05E0\u05D5\u05EA \u05D1\u05E6\u05D5\u05E8\u05D4 \u05D8\u05D1\u05E2\u05D9\u05EA.';
-      return joinBlocks(['[\u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05E4\u05E2\u05DC\u05E0\u05D5\u05EA \u05DC\u05E9\u05D9\u05DC\u05D5\u05D1]','\u05E0\u05D1\u05D7\u05E8\u05D5 '+ag.selected.length+' \u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA.',tn,pn,'','\u05D4\u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA:',list,'','\u05D4\u05E0\u05D7\u05D9\u05D5\u05EA: \u05E9\u05DC\u05D1 \u05D0\u05D5\u05E8\u05D2\u05E0\u05D9\u05EA, \u05D4\u05EA\u05D0\u05DD \u05DC\u05D6\u05DE\u05DF, \u05D0\u05DC \u05EA\u05E6\u05D9\u05D9\u05DF \u05E9\u05DE\u05D5\u05EA \u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05DC\u05EA\u05DC\u05DE\u05D9\u05D3\u05D9\u05DD, \u05D1\u05DE\u05E2\u05E8\u05DA \u05DC\u05DE\u05D5\u05E8\u05D4 \u05E6\u05D9\u05D9\u05DF \u05D1\u05D4\u05E2\u05E8\u05D5\u05EA \u05E6\u05D3.']);
+      var modeTxt={both:'אישית ושיתופית — שלב ביטויים אישיים וגם ביטויים משותפים.',personal:'אישית — הביטויים מופיעים אצל כל תלמיד בעבודתו.',shared:'שיתופית — הביטויים מופיעים בעבודה משותפת: לכל שותף יש קול, בחירה ותרומה, ויכולת להשפיע ולהיות מושפע.'}[ag.mode]||'';
+      var list=ag.selected.map(function(p,i){
+        var exs=p.chosen.map(function(e){return '   - '+e[1]+': '+e[2];});
+        if(p.other)exs.push('   - אחר: '+p.other);
+        return (i+1)+'. '+p.icon+' '+p.name+' — '+p.desc+(exs.length?'\n   ביטויים לשילוב:\n'+exs.join('\n'):'')+'\n   איך זה יכול להיראות בשיעור: '+p.lesson;
+      }).join('\n');
+      var tn=ag.duration>0?'משך השיעור '+ag.duration+' דקות. התאם את היקף שילוב היכולות לזמן.':'';
+      var pn;
+      if(product==='מערך שיעור למורה')pn='במערך: שלב את היכולות בתוך מהלך השיעור. בכל שלב ציין בהערת צד איזו יכולת ואיזה ביטוי מתממשים, ומה המורה יכולה לראות או לשמוע אצל התלמידים כעדות לכך.';
+      else if(product==='דף עבודה לתרגול'||product==='פעילות אינטראקטיבית')pn='בתוצר לתלמיד: שלב את הביטויים בהוראות ובשאלות, בשפה פשוטה — למשל שורת מטרה בראש הדף, נקודת בחירה מנומקת ושאלת התבוננות בסוף.';
+      else if(product==='מצגת להקניה')pn='במצגת: שלב רגעים שמזמנים את הביטויים — הצבת מטרה, בחירה, עצירה להתבוננות.';
+      else pn='שלב את היכולות באופן טבעי, במידה שמתאימה לתוצר.';
+      var lvTxt=(lv&&lv.on)?'בשלוש הרמות: אותן יכולות ואותם ביטויים בכל הרמות; משתנה רק מידת התמיכה. למשל ברמה הנתמכת — מטרה לבחירה מתוך רשימה, בחירה בין שתי אפשרויות ורשימת צעדים מוכנה; ברמה המעשירה — ניסוח עצמאי של מטרה ותכנון מלא.':'';
+      return joinBlocks(['[יכולות פעלנות לשילוב]','מטרת העל: '+AGENCY_GOAL,AGENCY_SHARED,'אופן הפעלנות: '+modeTxt,'נבחרו '+ag.selected.length+' יכולות. '+tn,'היכולות והביטויים:',list,pn,lvTxt,
+        'הנחיות: הביטויים הם התנהגויות נצפות של תלמידים — תכנן רגעים בשיעור שבהם הם יכולים להופיע. שלב באופן אורגני ובהתאם לזמן. אל תציין לתלמידים את שמות היכולות.']);
     }
 
     function formatSourceInstruction(s,d){
@@ -229,7 +305,7 @@
         '[\u05DB\u05DC\u05DC\u05D9 \u05E2\u05D1\u05D5\u05D3\u05D4]',
         '\u05D4\u05E4\u05E7 \u05E8\u05E7: "'+product+'".','\u05E9\u05D0\u05E8 = \u05D4\u05E7\u05E9\u05E8.','\u05D0\u05DC \u05EA\u05E2\u05E8\u05D1\u05D1.','\u05D0\u05DC \u05EA\u05D5\u05E1\u05D9\u05E3 \u05D4\u05E1\u05D1\u05E8\u05D9\u05DD.','\u05D4\u05EA\u05E2\u05DC\u05DD \u05DE\u05E9\u05D3\u05D5\u05EA \u05E8\u05D9\u05E7\u05D9\u05DD.','\u05D7\u05E1\u05E8 \u05DE\u05D9\u05D3\u05E2 \u05E7\u05E8\u05D9\u05D8\u05D9? \u05D4\u05D7\u05D6\u05E8 "MISSING INFORMATION:" + \u05E8\u05E9\u05D9\u05DE\u05D4.','\u05E0\u05D9\u05E7\u05D5\u05D3 \u05EA\u05E7\u05D9\u05DF.',
         '[\u05D4\u05E0\u05D7\u05D9\u05D5\u05EA \u05EA\u05D5\u05E6\u05E8]',productInstruction(product,s,opening),
-        agencyBlock(agency,product),
+        agencyBlock(agency,product,getLevelsData(d)),
         levelsBlock(getLevelsData(d),product,s),
         '[\u05DB\u05DC\u05DC\u05D9 HTML]',htmlRules(product)
       ]);
@@ -240,7 +316,7 @@
       if(!w||!d||!w.buildPrompts||w.__promptPatched)return;
       var origPreview=w.previewHTML;
       w.buildPrompts=function(s){var prompts={};(s.products||[]).forEach(function(p){prompts[p]=buildSinglePrompt(s,d,p);});return prompts;};
-      w.previewHTML=function(s){var html=origPreview(s);var op=getOpeningData(d),ag=getAgencyData(d);var agI=ag.selected.length>0?'<br><strong>\u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05E4\u05E2\u05DC\u05E0\u05D5\u05EA:</strong> '+ag.selected.map(function(p){return p.icon+' '+p.name;}).join(' | '):'<br><strong>\u05E2\u05E7\u05E8\u05D5\u05E0\u05D5\u05EA \u05E4\u05E2\u05DC\u05E0\u05D5\u05EA:</strong> \u05DC\u05D0 \u05E0\u05D1\u05D7\u05E8\u05D5';var lv=getLevelsData(d);agI+='<br><strong>שלוש רמות:</strong> '+(lv.on?'כן — '+(LV3_NAMES[lv.naming]||LV3_NAMES.routes).sup+' | '+(LV3_NAMES[lv.naming]||LV3_NAMES.routes).std+' | '+(LV3_NAMES[lv.naming]||LV3_NAMES.routes).enr:'לא');var dI=ag.duration>0?'<br><strong>\u05DE\u05E9\u05DA \u05E9\u05D9\u05E2\u05D5\u05E8:</strong> '+ag.duration+' \u05D3\u05E7\u05D5\u05EA':'';var block='<div class="demo"><strong>\u05DE\u05E0\u05D5\u05E2 \u05E4\u05E8\u05D5\u05DE\u05E4\u05D8\u05D9\u05DD:</strong> \u05EA\u05D5\u05E6\u05E8 \u05D0\u05D7\u05D3 \u05D1\u05DB\u05DC \u05E4\u05E2\u05DD<br><strong>\u05E4\u05EA\u05D9\u05D7\u05D4:</strong> '+openingStyleLabel(op.style)+'<br><strong>\u05D7\u05E9\u05D9\u05D1\u05D5\u05EA:</strong> '+openingPriorityLabel(op.priority)+(op.idea?'<br><strong>\u05E8\u05E2\u05D9\u05D5\u05DF:</strong> '+op.idea:'')+dI+agI+'</div>';return html.replace('</div></div>',block+'</div></div>');};
+      w.previewHTML=function(s){var html=origPreview(s);var op=getOpeningData(d),ag=getAgencyData(d);var agI=ag.selected.length>0?'<br><strong>יכולות פעלנות:</strong> '+ag.selected.map(function(p){return p.icon+' '+p.name;}).join(' | '):'<br><strong>יכולות פעלנות:</strong> לא נבחרו';var lv=getLevelsData(d);agI+='<br><strong>שלוש רמות:</strong> '+(lv.on?'כן — '+(LV3_NAMES[lv.naming]||LV3_NAMES.routes).sup+' | '+(LV3_NAMES[lv.naming]||LV3_NAMES.routes).std+' | '+(LV3_NAMES[lv.naming]||LV3_NAMES.routes).enr:'לא');var dI=ag.duration>0?'<br><strong>\u05DE\u05E9\u05DA \u05E9\u05D9\u05E2\u05D5\u05E8:</strong> '+ag.duration+' \u05D3\u05E7\u05D5\u05EA':'';var block='<div class="demo"><strong>\u05DE\u05E0\u05D5\u05E2 \u05E4\u05E8\u05D5\u05DE\u05E4\u05D8\u05D9\u05DD:</strong> \u05EA\u05D5\u05E6\u05E8 \u05D0\u05D7\u05D3 \u05D1\u05DB\u05DC \u05E4\u05E2\u05DD<br><strong>\u05E4\u05EA\u05D9\u05D7\u05D4:</strong> '+openingStyleLabel(op.style)+'<br><strong>\u05D7\u05E9\u05D9\u05D1\u05D5\u05EA:</strong> '+openingPriorityLabel(op.priority)+(op.idea?'<br><strong>\u05E8\u05E2\u05D9\u05D5\u05DF:</strong> '+op.idea:'')+dI+agI+'</div>';return html.replace('</div></div>',block+'</div></div>');};
       w.__promptPatched=true;
       if(typeof w.renderAll==='function')w.renderAll();
     }
